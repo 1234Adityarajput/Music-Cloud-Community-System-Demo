@@ -4,9 +4,9 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 include_once 'db_connect.php';
 $login_id = isset($_SESSION['login_id']) ? (int)$_SESSION['login_id'] : 0;
-if ($login_id > 0 && isset($conn) && $conn instanceof mysqli && !$conn->connect_error) {
+if ($login_id > 0 && isset($conn) && db_is_ready($conn)) {
     $res = $conn->query("SELECT * FROM users where id = ".$login_id);
-    if ($res && $res instanceof mysqli_result && ($qry = $res->fetch_array())) {
+    if (db_is_result($res) && ($qry = $res->fetch_array())) {
         foreach($qry as $k => $v){
             $$k = $v;
         }

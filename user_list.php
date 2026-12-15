@@ -22,8 +22,8 @@
 					<?php
 					$i = 1;
 					$type = array('',"Admin","Subscriber");
-					$qry = (isset($conn) && $conn instanceof mysqli && !$conn->connect_error) ? $conn->query("SELECT *,concat(firstname,' ',lastname) as name FROM users order by concat(firstname,' ',lastname) asc") : false;
-					while($qry && $qry instanceof mysqli_result && ($row= $qry->fetch_assoc())):
+					$qry = (isset($conn) && db_is_ready($conn)) ? $conn->query("SELECT *,concat(firstname,' ',lastname) as name FROM users order by concat(firstname,' ',lastname) asc") : false;
+					while(db_is_result($qry) && ($row= $qry->fetch_assoc())):
 					?>
 					<tr>
 						<th class="text-center"><?php echo $i++ ?></th>

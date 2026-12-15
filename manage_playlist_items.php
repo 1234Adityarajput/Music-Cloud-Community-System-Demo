@@ -4,7 +4,7 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 include_once 'db_connect.php';
 $pid = isset($_GET['pid']) ? (int)$_GET['pid'] : 0;
-$items = (isset($conn) && $conn instanceof mysqli && !$conn->connect_error && $pid > 0) ? $conn->query("SELECT p.*,m.title,m.artist,m.upath FROM playlist_items p inner join uploads m on m.id = p.music_id where p.playlist_id = {$pid} ") : false;
+$items = (isset($conn) && db_is_ready($conn) && $pid > 0) ? $conn->query("SELECT p.*,m.title,m.artist,m.upath FROM playlist_items p inner join uploads m on m.id = p.music_id where p.playlist_id = {$pid} ") : false;
 ?>
 <div class="container-fluid">
 	<form action="" id="manage_playlist_items">
@@ -26,7 +26,7 @@ $items = (isset($conn) && $conn instanceof mysqli && !$conn->connect_error && $p
 			<table class="table table-stripped" id="plist">
 				<tbody>
 					<?php 
-					if ($items && $items instanceof mysqli_result):
+					if (db_is_result($items)):
 					while($row = $items->fetch_assoc()):
 					?>
 					<tr data-id='<?php echo $row['id'] ?>'>

@@ -57,16 +57,16 @@ if(isset($_SESSION['login_id'])) {
   				<div class="card-body">
   					<?php 
   					$db_ready = false;
-  					if (isset($conn) && $conn instanceof mysqli && !$conn->connect_error) {
+  					if (isset($conn) && db_is_ready($conn)) {
   						$tbl_check = @$conn->query("SHOW TABLES LIKE 'users'");
-  						if ($tbl_check && $tbl_check instanceof mysqli_result && $tbl_check->num_rows > 0) {
+  						if (db_is_result($tbl_check) && $tbl_check->num_rows > 0) {
   							$db_ready = true;
   						}
   					}
   					if (!$db_ready): 
   					?>
   					<div class="alert alert-warning py-2 px-3 mb-3" style="font-size: 13px;">
-  						<i class="fas fa-database mr-1"></i> <strong>Aiven Database Setup Needed</strong><br>
+  						<i class="fas fa-database mr-1"></i> <strong>Cloudflare D1 Database Setup Needed</strong><br>
   						Tables not yet imported. <a href="db_setup.php" class="font-weight-bold text-dark text-underline"><u>Open 1-Click DB Setup &rarr;</u></a>
   					</div>
   					<?php endif; ?>
@@ -244,7 +244,7 @@ if(isset($_SESSION['login_id'])) {
 				if(clean_resp == '1'){
 					location.href ='index.php?page=home';
 				}else if(clean_resp == 'db_error'){
-					$('#login-form').prepend('<div class="alert alert-danger"><strong>Database Connection Error!</strong> Please verify Aiven Cloud credentials or open <a href="db_setup.php" class="font-weight-bold"><u>db_setup.php</u></a>.</div>')
+					$('#login-form').prepend('<div class="alert alert-danger"><strong>Database Connection Error!</strong> Please verify Cloudflare D1 credentials or open <a href="db_setup.php" class="font-weight-bold"><u>db_setup.php</u></a>.</div>')
 					end_load()
 				}else{
 					$('#login-form').prepend('<div class="alert alert-danger">Username or password is incorrect.<br><small>Default Admin: <b>admin@admin.com</b> (or <b>admin</b>) | Password: <b>admin123</b></small></div>')

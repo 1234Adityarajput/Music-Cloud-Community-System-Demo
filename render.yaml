@@ -6,22 +6,11 @@ services:
     region: oregon
     dockerfilePath: ./Dockerfile
     envVars:
-      - key: DB_SERVER
+      - key: CF_API_TOKEN
         sync: false
-        value: "mysql-1a85412b-maheshchouhanmsk12-c513.a.aivencloud.com"
-      - key: DB_PORT
+      - key: CF_ACCOUNT_ID
         sync: false
-        value: "26284"
-      - key: DB_USERNAME
+      - key: CF_D1_DATABASE_ID
         sync: false
-        value: "avnadmin"
-      - key: DB_PASSWORD
-        sync: false
-      - key: DB_NAME
-        sync: false
-        value: "music_db"
-      - key: DB_SSL
-        sync: false
-        value: "true"
       - key: BASE_URL
         sync: false

@@ -13,8 +13,8 @@
               <select name="genre_id" id="genre_id" class="form-control select2 text-dark">
                 <option value=""></option>
                 <?php
-                  $genres = (isset($conn) && $conn instanceof mysqli && !$conn->connect_error) ? $conn->query("SELECT * FROM genres order by genre asc") : false;
-                  while($genres && $genres instanceof mysqli_result && ($row = $genres->fetch_assoc())):
+                  $genres = (isset($conn) && db_is_ready($conn)) ? $conn->query("SELECT * FROM genres order by genre asc") : false;
+                  while(db_is_result($genres) && ($row = $genres->fetch_assoc())):
                 ?>
                 <option value="<?php echo $row['id'] ?>" <?php echo isset($genre_id) && $genre_id == $row['id'] ? 'selected' : '' ?>><?php echo ucwords($row['genre']) ?></option>
                 <?php endwhile; ?>

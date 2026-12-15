@@ -8,26 +8,26 @@ $total_users = 0;
 $my_musics = 0;
 $my_playlist = 0;
 
-if (isset($conn) && $conn instanceof mysqli && !$conn->connect_error) {
+if (isset($conn) && db_is_ready($conn)) {
     $q = $conn->query("SELECT * FROM genres");
-    if ($q && $q instanceof mysqli_result) $total_genres = $q->num_rows;
+    if (db_is_result($q)) $total_genres = $q->num_rows;
 
     $q = $conn->query("SELECT * FROM uploads");
-    if ($q && $q instanceof mysqli_result) $total_musics = $q->num_rows;
+    if (db_is_result($q)) $total_musics = $q->num_rows;
 
     $q = $conn->query("SELECT * FROM playlist");
-    if ($q && $q instanceof mysqli_result) $total_playlist = $q->num_rows;
+    if (db_is_result($q)) $total_playlist = $q->num_rows;
 
     $q = $conn->query("SELECT * FROM users where type = 2");
-    if ($q && $q instanceof mysqli_result) $total_users = $q->num_rows;
+    if (db_is_result($q)) $total_users = $q->num_rows;
 
     $uid = isset($_SESSION['login_id']) ? (int)$_SESSION['login_id'] : 0;
     if ($uid > 0) {
         $q = $conn->query("SELECT * FROM uploads where user_id = {$uid}");
-        if ($q && $q instanceof mysqli_result) $my_musics = $q->num_rows;
+        if (db_is_result($q)) $my_musics = $q->num_rows;
 
         $q = $conn->query("SELECT * FROM playlist where user_id = {$uid}");
-        if ($q && $q instanceof mysqli_result) $my_playlist = $q->num_rows;
+        if (db_is_result($q)) $my_playlist = $q->num_rows;
     }
 }
 ?>

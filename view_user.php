@@ -11,9 +11,9 @@ $lastname = "";
 if(isset($_GET['id'])){
 	$type_arr = array('',"Admin","Subscriber");
 	$uid = (int)$_GET['id'];
-	if (isset($conn) && $conn instanceof mysqli && !$conn->connect_error) {
+	if (isset($conn) && db_is_ready($conn)) {
 		$res = $conn->query("SELECT *,concat(firstname,' ',lastname) as name FROM users where id = ".$uid);
-		if ($res && $res instanceof mysqli_result && ($qry = $res->fetch_array())) {
+		if (db_is_result($res) && ($qry = $res->fetch_array())) {
 			foreach($qry as $k => $v){
 				$$k = $v;
 			}

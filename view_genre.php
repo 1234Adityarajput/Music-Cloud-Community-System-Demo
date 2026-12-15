@@ -5,9 +5,9 @@ $description = "";
 $cover_photo = "default_cover.jpg";
 if (isset($_GET['id'])) {
 	$gid = (int)$_GET['id'];
-	if (isset($conn) && $conn instanceof mysqli && !$conn->connect_error) {
+	if (isset($conn) && db_is_ready($conn)) {
 		$res = $conn->query("SELECT * FROM genres where id = ".$gid);
-		if ($res && $res instanceof mysqli_result && ($qry = $res->fetch_array())) {
+		if (db_is_result($res) && ($qry = $res->fetch_array())) {
 			foreach($qry as $k => $v){
 				if($k=='title')
 					$k = 'ptitle';
@@ -50,8 +50,8 @@ if (isset($_GET['id'])) {
 				<?php 
 				$i = 0;
 					$target_gid = isset($gid) ? (int)$gid : (isset($id) ? (int)$id : 0);
-					$items = (isset($conn) && $conn instanceof mysqli && !$conn->connect_error && $target_gid > 0) ? $conn->query("SELECT * FROM uploads where genre_id = {$target_gid} ") : false;
-					while($items && $items instanceof mysqli_result && ($row= $items->fetch_assoc())):
+					$items = (isset($conn) && db_is_ready($conn) && $target_gid > 0) ? $conn->query("SELECT * FROM uploads where genre_id = {$target_gid} ") : false;
+					while(db_is_result($items) && ($row= $items->fetch_assoc())):
 				?>
 					<tr class="pitem" data-queue="<?php echo $i ?>" data-id="<?php echo $row['id'] ?>" data-upath="<?php echo $row['upath'] ?>">
 						<td>

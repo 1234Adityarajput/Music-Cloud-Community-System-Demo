@@ -25,8 +25,8 @@ include_once 'db_connect.php';
 <?php 
 if(isset($_GET['id'])){
 	$post_id = (int)$_GET['id'];
-	$qry = (isset($conn) && $conn instanceof mysqli && !$conn->connect_error) ? $conn->query("SELECT * FROM posts where id = {$post_id}") : false;
-	if ($qry && $qry instanceof mysqli_result && ($post_row = $qry->fetch_array())) {
+	$qry = (isset($conn) && db_is_ready($conn)) ? $conn->query("SELECT * FROM posts where id = {$post_id}") : false;
+	if (db_is_result($qry) && ($post_row = $qry->fetch_array())) {
 		foreach($post_row as $k => $v){
 			$$k= $v;
 		}

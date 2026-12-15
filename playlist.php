@@ -21,8 +21,8 @@
 	</div>
 	<div class="row" id="playlist-list">
 		<?php 
-			$playlist = (isset($conn) && $conn instanceof mysqli && !$conn->connect_error) ? $conn->query("SELECT * FROM playlist order by title asc") : false;
-			while($playlist && $playlist instanceof mysqli_result && ($row=$playlist->fetch_assoc())):
+			$playlist = (isset($conn) && db_is_ready($conn)) ? $conn->query("SELECT * FROM playlist order by title asc") : false;
+			while(db_is_result($playlist) && ($row=$playlist->fetch_assoc())):
 		?>
 		<div class="card bg-black playlist-item my-2 mx-1" date-id="<?php echo $row['id'] ?>" style="width:15vw">
 			<div class="card-img-top flex-w-100 position-relative">

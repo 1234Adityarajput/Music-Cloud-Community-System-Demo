@@ -1,6 +1,8 @@
 .git
 .gitignore
 .dockerignore
+.env
+db_config.json
 *.original
 -Music-Cloud-Community-System--main/
 music/

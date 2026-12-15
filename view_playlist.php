@@ -7,9 +7,9 @@ $cover_image = "play.jpg";
 $user_id = 0;
 if (isset($_GET['id'])) {
 	$pid = (int)$_GET['id'];
-	if (isset($conn) && $conn instanceof mysqli && !$conn->connect_error) {
+	if (isset($conn) && db_is_ready($conn)) {
 		$res = $conn->query("SELECT * FROM playlist where id = ".$pid);
-		if ($res && $res instanceof mysqli_result && ($qry = $res->fetch_array())) {
+		if (db_is_result($res) && ($qry = $res->fetch_array())) {
 			foreach($qry as $k => $v){
 				if($k=='title')
 					$k = 'ptitle';
@@ -57,8 +57,8 @@ if (isset($_GET['id'])) {
 				<?php 
 				$i = 0;
 					$target_pid = isset($pid) ? (int)$pid : (isset($id) ? (int)$id : 0);
-					$items = (isset($conn) && $conn instanceof mysqli && !$conn->connect_error && $target_pid > 0) ? $conn->query("SELECT p.*,m.title,m.artist,m.upath FROM playlist_items p inner join uploads m on m.id = p.music_id where p.playlist_id = {$target_pid} ") : false;
-					while($items && $items instanceof mysqli_result && ($row= $items->fetch_assoc())):
+					$items = (isset($conn) && db_is_ready($conn) && $target_pid > 0) ? $conn->query("SELECT p.*,m.title,m.artist,m.upath FROM playlist_items p inner join uploads m on m.id = p.music_id where p.playlist_id = {$target_pid} ") : false;
+					while(db_is_result($items) && ($row= $items->fetch_assoc())):
 				?>
 					<tr class="pitem" data-queue="<?php echo $i ?>" data-id="<?php echo $row['music_id'] ?>" data-upath="<?php echo $row['upath'] ?>">
 						<td>

@@ -17,8 +17,8 @@
 	</div>
 	<div class="row" id="genre-list">
 		<?php 
-			$genres = (isset($conn) && $conn instanceof mysqli && !$conn->connect_error) ? $conn->query("SELECT * FROM genres order by genre asc") : false;
-			while($genres && $genres instanceof mysqli_result && ($row=$genres->fetch_assoc())):
+			$genres = (isset($conn) && db_is_ready($conn)) ? $conn->query("SELECT * FROM genres order by genre asc") : false;
+			while(db_is_result($genres) && ($row=$genres->fetch_assoc())):
 		?>
 		<div class="card bg-black genre-item my-2 mx-1" date-id="<?php echo $row['id'] ?>" style="width:15vw">
 			<div class="card-img-top flex-w-100 position-relative">

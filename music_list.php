@@ -22,8 +22,8 @@
 	<button class="btn btn-primary" id="play_all">Play All</button>
 	<div class="row" id="music-list">
 		<?php 
-			$musics = (isset($conn) && $conn instanceof mysqli && !$conn->connect_error) ? $conn->query("SELECT u.*,g.genre FROM uploads u inner join genres g on g.id = u.genre_id order by u.title asc") : false;
-			while($musics && $musics instanceof mysqli_result && ($row=$musics->fetch_assoc())):
+			$musics = (isset($conn) && db_is_ready($conn)) ? $conn->query("SELECT u.*,g.genre FROM uploads u inner join genres g on g.id = u.genre_id order by u.title asc") : false;
+			while(db_is_result($musics) && ($row=$musics->fetch_assoc())):
 				$trans = get_html_translation_table(HTML_ENTITIES,ENT_QUOTES);
 				unset($trans["\""], $trans["<"], $trans[">"], $trans["<h2"]);
 				$desc = strtr(html_entity_decode($row['description']),$trans);
